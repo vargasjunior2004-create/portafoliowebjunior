@@ -1,51 +1,38 @@
-# Portafolio web - Junior Marcelo Villarroel Vargas
+# Portafolio web — Junior Marcelo Villarroel Vargas
 
-Portafolio profesional desarrollado con Python y Reflex. Presenta el perfil,
-la experiencia técnica en telecomunicaciones, los proyectos GEO VISTA y GO
-VISTA, el stack tecnológico y la formación de Junior Marcelo Villarroel
-Vargas.
+Portafolio estático de una sola página, construido con React, TypeScript y
+Tailwind CSS 4. No requiere backend ni conexión WebSocket, por lo que puede
+publicarse como sitio estático en Vercel.
 
-## Características
+## Requisitos
 
-- Diseño oscuro premium con identidad púrpura.
-- Composición editorial basada en Bento Grid.
-- Hero multimedia abstracto sin fotografías personales.
-- Navegación sticky y menú móvil funcional.
-- Secciones de perfil, experiencia, proyectos, tecnologías, formación y contacto.
-- Interacciones accesibles con estados hover, active y focus visible.
-- Metadatos SEO y soporte para `prefers-reduced-motion`.
-- Contenido centralizado en `assets/data/data.json`.
+- Node.js 20.19+ o 22.12+
+- npm
 
-## Tecnologías
-
-- Python
-- Reflex
-- HTML y CSS
-- Devicon y Lucide Icons
-
-## Ejecución local
+## Desarrollo local
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m reflex run
+npm install
+npm run dev
 ```
 
-La aplicación estará disponible normalmente en `http://localhost:3000`.
-
-## Exportación de producción
+## Validar y compilar
 
 ```powershell
-python -m reflex export --frontend-only
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-## Personalización
+El sitio compilado queda en `dist/`. Vercel utiliza `npm run build` y publica
+ese directorio.
 
-El contenido visible se administra desde
-[`assets/data/data.json`](assets/data/data.json). Los estilos generales están
-en [`portafolio/styles/styles.py`](portafolio/styles/styles.py) y los estilos
-CSS adicionales en [`assets/portfolio.css`](assets/portfolio.css).
+## Contenido
+
+Los datos del portafolio están centralizados en
+[`assets/data/data.json`](assets/data/data.json). La aplicación está en
+[`src/App.tsx`](src/App.tsx) y los estilos Tailwind/CSS en
+[`assets/portfolio.css`](assets/portfolio.css).
 
 ## Contacto
 
