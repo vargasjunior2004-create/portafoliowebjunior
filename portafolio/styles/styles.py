@@ -1,7 +1,7 @@
 from enum import Enum
 import reflex as rx
 
-MAX_WIDTH = "900px"
+MAX_WIDTH = "1184px"
 IMAGE_HEIGHT = "200px"
 
 
@@ -19,12 +19,30 @@ class Size(Enum):
     BIG = "8"  # 48px
 
 
+COLORS = {
+    "background": "#09080F",
+    "surface": "#171321",
+    "accent": "#7838D8",
+    "text": "#FFFFFF",
+    "muted": "#B7AEC7",
+    "border": "rgba(183, 174, 199, 0.14)",
+}
+
 STYLESHEETS = [
-    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap",
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css",
+    "/portfolio.css",
 ]
 
 BASE_STYLE = {
-    rx.button: {
-        "--cursor-button": "pointer"
-    }
+    "html": {"scrollBehavior": "smooth", "background": COLORS["background"]},
+    "body": {
+        "margin": "0",
+        "background": COLORS["background"],
+        "color": COLORS["text"],
+        "fontFamily": "Inter, sans-serif",
+    },
+    "*": {"boxSizing": "border-box"},
+    "a": {"color": "inherit", "textDecoration": "none"},
+    rx.button: {"cursor": "pointer", "fontFamily": "Inter, sans-serif"},
 }

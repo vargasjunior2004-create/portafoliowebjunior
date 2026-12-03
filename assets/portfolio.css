@@ -1,0 +1,136 @@
+.nav-link {
+  color: #b7aec7;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #ffffff;
+  outline: none;
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+.primary-button,
+.secondary-button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(120, 56, 216, 0.24);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(0);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.bento-card,
+.project-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bento-card:hover,
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(120, 56, 216, 0.48);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+}
+
+.text-link {
+  color: #ffffff;
+  border-bottom: 1px solid #7838d8;
+  padding-bottom: 4px;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(1px);
+  opacity: 0.75;
+  animation: drift 8s ease-in-out infinite;
+}
+
+.orb-one {
+  width: 280px;
+  height: 280px;
+  background: rgba(120, 56, 216, 0.42);
+  top: 48px;
+  right: 24px;
+}
+
+.orb-two {
+  width: 160px;
+  height: 160px;
+  background: rgba(120, 56, 216, 0.18);
+  bottom: 32px;
+  left: 32px;
+  animation-delay: -3s;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(183, 174, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 174, 199, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(12px, -16px, 0) scale(1.04); }
+}
+
+@media (max-width: 768px) {
+  .hero-copy,
+  .hero-media {
+    grid-column: span 12 !important;
+  }
+
+  .hero-media {
+    margin-top: 8px;
+  }
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .hero-copy,
+  .hero-media {
+    grid-column: span 12 !important;
+  }
+
+  .hero-media {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
