@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Navbar from '../components/Navbar/Navbar'
+import Hero from '../components/Hero/Hero.astro'
+import BentoGrid from '../components/BentoGrid/BentoGrid.astro'
+import Contact from '../components/Contact/Contact.astro'
+---
+<BaseLayout title="Junior Villarroel — Tecnología que resuelve problemas reales" description="Junior Villarroel, estudiante de Sistemas Informáticos y desarrollador web en formación en Cobija, Bolivia.">
+  <main class="site-shell">
+    <Navbar />
+    <Hero />
+    <BentoGrid />
+    <Contact />
+  </main>
+  <script>
+    import { initSiteAnimations } from '../scripts/animations'
+
+    initSiteAnimations()
+  </script>
+</BaseLayout>

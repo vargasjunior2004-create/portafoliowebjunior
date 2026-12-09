@@ -1,30 +1,25 @@
 {
-  "name": "portafoliowebjunior",
-  "version": "1.0.0",
-  "description": "Portafolio profesional estático de Junior Marcelo Villarroel Vargas.",
-  "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
-  },
+  "name": "portfolio",
+  "private": true,
+  "version": "0.1.0",
   "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
   "dependencies": {
-    "lucide-react": "^1.87.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "gsap": "^3.15.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1"
-  },
-  "engines": {
-    "node": ">=20.19.0"
+    "@astrojs/react": "^5.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.7.3"
   }
 }

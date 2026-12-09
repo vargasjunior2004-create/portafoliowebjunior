@@ -1,43 +1,41 @@
-# Portafolio web — Junior Marcelo Villarroel Vargas
+# Mi portafolio
 
-Portafolio estático de una sola página, construido con React, TypeScript y
-Tailwind CSS 4. No requiere backend ni conexión WebSocket, por lo que puede
-publicarse como sitio estático en Vercel.
-
-## Requisitos
-
-- Node.js 20.19+ o 22.12+
-- npm
+Portafolio personal hecho con Astro, React, TypeScript, Tailwind CSS y GSAP.
 
 ## Desarrollo local
 
-```powershell
+```sh
 npm install
 npm run dev
 ```
 
-## Validar y compilar
+## Contacto y WhatsApp
 
-```powershell
-npm run typecheck
-npm run build
-npm run preview
+Los datos de contacto viven en un solo archivo: `src/data/site.ts`.
+
+```ts
+export const site = {
+  email: 'vargasjunior2004@gmail.com',
+  whatsappNumber: '59175534324', // código de país + número, sin + ni espacios
+  whatsappDisplay: '+591 755 34324',
+  whatsappMessage: 'Hola Junior, vi tu portafolio y quiero contactarte.',
+}
 ```
 
-El sitio compilado queda en `dist/`. Vercel utiliza `npm run build` y publica
-ese directorio.
+El enlace de WhatsApp se genera solo (`whatsappUrl`) y se usa en la barra de navegación, en el botón principal del pie de página y en las redes del footer. Al hacer clic se abre WhatsApp con el mensaje ya escrito.
 
-## Contenido
+## Animaciones con GSAP
 
-Los datos del portafolio están centralizados en
-[`assets/data/data.json`](assets/data/data.json). La aplicación está en
-[`src/App.tsx`](src/App.tsx) y los estilos Tailwind/CSS en
-[`assets/portfolio.css`](assets/portfolio.css).
+GSAP se instala desde npm (`gsap@^3.15.1`). Las animaciones están en `src/scripts/animations.ts`:
 
-## Contacto
+- entrada del hero y del menú,
+- revelado por scroll con `ScrollTrigger`,
+- títulos animados palabra por palabra con `SplitText`,
+- inclinación suave de las tarjetas y efecto magnético del botón de WhatsApp,
+- parallax del video y microanimaciones ambientales.
 
-- GitHub: https://github.com/vargasjunior2004-create
-- LinkedIn: https://www.linkedin.com/in/junior-vargas-904510445/
-- Correo: vargasjuniormarcelo2004@gmail.com
+Si el usuario tiene activado "reducir movimiento", las animaciones se desactivan y el contenido se muestra directamente.
 
-Ubicación: Cobija, Pando, Bolivia.
+## Despliegue en Vercel
+
+Importa el repositorio en Vercel. Vercel detecta Astro y configura automáticamente la compilación estática.
