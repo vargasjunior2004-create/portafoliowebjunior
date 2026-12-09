@@ -1,8 +1,9 @@
-node_modules
-dist
-.vercel
-.astro
-*.tsbuildinfo
-
-# Clon local de GSAP (la dependencia se instala desde npm)
-GSAP/
+*.db
+*.py[cod]
+.venv
+.web
+__pycache__/
+public/
+node_modules/
+dist/
+.vercel/
