@@ -105,6 +105,17 @@ a {
   border-color: rgb(120 56 216 / 55%);
 }
 
+.contact-link-whatsapp,
+.contact-link-whatsapp:hover {
+  border-color: #7838d8;
+  background: #7838d8;
+}
+
+.contact-link-whatsapp:hover {
+  background: #874ce0;
+  box-shadow: 0 12px 32px rgb(120 56 216 / 28%);
+}
+
 .surface-card,
 .project-card {
   border: 1px solid rgb(183 174 199 / 14%);

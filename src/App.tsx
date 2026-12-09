@@ -12,6 +12,7 @@ import {
   Mail,
   MapPin,
   Menu,
+  MessageCircle,
   Network,
   Settings2,
   Workflow,
@@ -432,6 +433,7 @@ function Education() {
 
 function Contact() {
   const contacts = [
+    { label: `WhatsApp ${portfolio.media.whatsappDisplay}`, href: portfolio.media.whatsapp, Icon: MessageCircle, external: true },
     { label: "GitHub", href: portfolio.media.github, Icon: Code2, external: true },
     { label: "LinkedIn", href: portfolio.media.likedin, Icon: Network, external: true },
     { label: "Correo electrónico", href: `mailto:${portfolio.media.email}`, Icon: Mail, external: false },
@@ -455,7 +457,7 @@ function Contact() {
                 <a
                   key={label}
                   href={href}
-                  className="contact-link"
+                  className={`contact-link${href.startsWith("https://wa.me") ? " contact-link-whatsapp" : ""}`}
                   {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                 >
                   <Icon size={17} aria-hidden="true" />
