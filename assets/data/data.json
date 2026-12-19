@@ -1,11 +1,11 @@
 {
-  "title": "Junior Marcelo Villarroel Vargas | Software Developer",
+  "title": "Junior Marcelo Villarroel Vargas | Desarrollador de software",
   "description": "Portafolio de Junior Marcelo Villarroel Vargas, desarrollador de software enfocado en crear soluciones digitales, sistemas empresariales y aplicaciones web.",
   "image": "",
   "avatar": "/avatar.jpg",
   "name": "Junior Marcelo Villarroel Vargas",
   "shortName": "JV",
-  "skill": "Software Developer",
+  "skill": "Desarrollador de software",
   "location": "Cobija, Pando, Bolivia",
   "availability": "Disponible para proyectos",
   "media": {
@@ -110,9 +110,9 @@
     },
     {
       "icon": "brain-circuit",
-      "title": "Especialización en Desarrollo Full Stack con Inteligencia Artificial",
+      "title": "Especialización en Desarrollo Integral con Inteligencia Artificial",
       "subtitle": "Programa de especialización",
-      "description": "Formación especializada orientada al desarrollo full stack y aplicación de inteligencia artificial.",
+      "description": "Formación especializada orientada al desarrollo integral y aplicación de inteligencia artificial.",
       "date": "En curso",
       "certificate": ""
     }

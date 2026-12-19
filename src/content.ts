@@ -36,17 +36,17 @@ export const navItems = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Software Developer / Bolivia",
-  titleLines: ["BUILDING", "DIGITAL", "THINGS."],
-  titleAccent: "SOLVING REAL PROBLEMS.",
+  eyebrow: "Desarrollador de software / Bolivia",
+  titleLines: ["CONSTRUYENDO", "COSAS", "DIGITALES."],
+  titleAccent: "RESOLVIENDO PROBLEMAS REALES.",
   subtitle:
     "Desarrollador de software enfocado en crear soluciones digitales, sistemas empresariales y aplicaciones web.",
   primaryCta: { label: "Explorar proyectos", href: "#proyectos" },
   secondaryCta: { label: "Contactar", href: "#contacto" },
   meta: [
     { label: "Base", value: "Cobija, Pando — Bolivia" },
-    { label: "Enfoque", value: "Web / Sistemas / Infra" },
-    { label: "Stack principal", value: "React · Python · PostgreSQL · Linux" },
+    { label: "Enfoque", value: "Aplicaciones web / Sistemas / Infraestructura" },
+    { label: "Tecnologías clave", value: "React · Python · PostgreSQL · Linux" },
   ],
 };
 

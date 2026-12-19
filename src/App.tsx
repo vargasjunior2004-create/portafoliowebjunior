@@ -161,9 +161,9 @@ function HeroTitle() {
     return () => window.clearTimeout(t);
   }, []);
 
-  const words = ["BUILDING", "DIGITAL", "THINGS."];
+  const words = ["CONSTRUYENDO", "COSAS", "DIGITALES."];
   return (
-    <h1 className={`hero-title display-mega ${ready ? "is-ready" : ""}`} aria-label="Building digital things. Solving real problems.">
+    <h1 className={`hero-title display-mega ${ready ? "is-ready" : ""}`} aria-label="Construyendo cosas digitales. Resolviendo problemas reales.">
       {words.map((word, index) => (
         <span key={word} className="hero-title-line">
           <span className="hero-word" style={{ transitionDelay: `${index * 120}ms` }}>
@@ -227,17 +227,17 @@ function Hero() {
               <div className="geo-rect geo-rect-2" />
               <div className="geo-cross" />
               <span className="geo-label geo-label-1">React / Python</span>
-              <span className="geo-label geo-label-2">Build → Ship</span>
+              <span className="geo-label geo-label-2">Crear → Lanzar</span>
             </div>
 
             <div className="hero-side-stamp">
-              <p>Code.<br />Build.<br />Solve.</p>
+              <p>Código.<br />Crea.<br />Resuelve.</p>
               <p className="stamp-sub">Productos digitales con propósito real.</p>
             </div>
 
             <div className="hero-scroll">
               <span className="hero-scroll-line" />
-              <span>Scroll</span>
+              <span>Desplázate</span>
             </div>
           </div>
         </div>
@@ -425,12 +425,12 @@ function Projects() {
                     ) : null}
                     {project.url ? (
                       <a className="project-link" href={project.url} target="_blank" rel="noreferrer noopener">
-                        <Globe size={16} aria-hidden="true" /> Demo <ArrowUpRight size={14} aria-hidden="true" />
+                        <Globe size={16} aria-hidden="true" /> Demostración <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     ) : null}
                     {!project.github && !project.url ? (
                       <p className="project-no-links">
-                        Enlaces y stack técnico público: no disponibles / por confirmar.
+                        Enlaces y tecnologías públicas: no disponibles / por confirmar.
                       </p>
                     ) : null}
                   </div>
@@ -449,7 +449,7 @@ function Technologies() {
     <Reveal as="section" className="section-block section-concrete">
       <div id="tecnologias" className="page-wrap" style={{ scrollMarginTop: "96px" }}>
         <SectionHeading
-          kicker="Stack tecnológico"
+          kicker="Tecnologías y herramientas"
           title={"Herramientas\ncon criterio."}
           intro="Tecnologías que uso para construir soluciones. La lista distingue lo que uso actualmente de lo que estoy aprendiendo o explorando."
           tone="dark"
@@ -557,8 +557,8 @@ function Contact() {
             <div>
               <p className="kicker kicker-acid">Contacto</p>
               <h2 className="display-section contact-title">
-                LET&apos;S BUILD
-                <span className="line-acid">SOMETHING.</span>
+                CONSTRUYAMOS
+                <span className="line-acid">ALGO REAL.</span>
               </h2>
               <p className="contact-copy">
                 Si tienes un proyecto, una idea o un problema operativo que necesita una solución digital,
