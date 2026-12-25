@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -44,6 +45,127 @@ import {
   techCategories,
 } from "./content";
 
+
+function SnowflakeIcon({ size = 18, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="square"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" />
+      <path d="M12 5.2 9.6 2.8M12 5.2l2.4-2.4M12 18.8l-2.4 2.4M12 18.8l2.4 2.4M5.2 12 2.8 9.6M5.2 12l-2.4 2.4M18.8 12l2.4-2.4M18.8 12l2.4 2.4" />
+    </svg>
+  );
+}
+
+function TreeIcon() {
+  return (
+    <svg viewBox="0 0 32 36" width="100%" height="100%" aria-hidden="true">
+      <path
+        d="M16 6 7 16h5L6 25h6l-4 6h16l-4-6h6l-6-9h5L16 6Z"
+        fill="#1e9b5c"
+        stroke="#101010"
+        strokeWidth="2.4"
+        strokeLinejoin="miter"
+      />
+      <rect x="13" y="30" width="6" height="5" fill="#b06a2c" stroke="#101010" strokeWidth="2" />
+      <path
+        d="M16 1l1.7 2.8L21 4.5l-2.8 1.2L16 9l-2.2-3.3L11 4.5l3.3-.7L16 1Z"
+        fill="#ffc83d"
+        stroke="#101010"
+        strokeWidth="1.4"
+        strokeLinejoin="miter"
+      />
+      <circle cx="11.5" cy="21" r="1.7" fill="#d7263d" />
+      <circle cx="19.5" cy="18.5" r="1.7" fill="#ffc83d" />
+      <circle cx="16.5" cy="26" r="1.7" fill="#fffaf0" />
+    </svg>
+  );
+}
+
+function SantaHat() {
+  return (
+    <svg viewBox="0 0 120 88" className="santa-hat" aria-hidden="true">
+      <path
+        d="M14 60C18 36 44 10 82 12c7 0 11 5 9 12-7 22-22 34-23 36Z"
+        fill="#d7263d"
+        stroke="#101010"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <path d="M30 40c8-11 20-19 34-22" fill="none" stroke="#fffaf0" strokeWidth="4" strokeLinecap="round" opacity="0.55" />
+      <circle cx="98" cy="27" r="13" fill="#fffaf0" stroke="#101010" strokeWidth="6" />
+      <rect x="5" y="54" width="76" height="21" rx="10.5" fill="#fffaf0" stroke="#101010" strokeWidth="6" />
+    </svg>
+  );
+}
+
+function seeded(value: number) {
+  const x = Math.sin(value * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const snowflakes = Array.from({ length: 26 }, (_, index) => {
+  const shape = index % 7 === 0 ? " is-diamond" : index % 5 === 0 ? " is-square" : "";
+  return {
+    left: `${Math.round(seeded(index + 1) * 100)}%`,
+    size: `${Math.round(5 + seeded(index + 11) * 8)}px`,
+    duration: `${(13 + seeded(index + 21) * 14).toFixed(1)}s`,
+    delay: `${(-seeded(index + 31) * 24).toFixed(1)}s`,
+    drift: `${Math.round((seeded(index + 41) - 0.5) * 90)}px`,
+    shape,
+  };
+});
+
+function Snowfall() {
+  return (
+    <div className="snowfall" aria-hidden="true">
+      {snowflakes.map((flake, index) => (
+        <span
+          key={index}
+          className={`snowflake${flake.shape}`}
+          style={
+            {
+              "--left": flake.left,
+              "--size": flake.size,
+              "--duration": flake.duration,
+              "--delay": flake.delay,
+              "--drift": flake.drift,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+const bulbColors = ["#d7263d", "#ffc83d", "#3ddc84", "#fffaf0"];
+const bulbs = Array.from({ length: 22 }, (_, index) => ({
+  color: bulbColors[index % bulbColors.length],
+  delay: `${(index % 5) * 0.32}s`,
+}));
+
+function LightString() {
+  return (
+    <div className="xmas-lights" aria-hidden="true">
+      {bulbs.map((bulb, index) => (
+        <span
+          key={index}
+          className="xmas-bulb"
+          style={{ "--bulb": bulb.color, "--delay": bulb.delay } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState("inicio");
 
@@ -88,6 +210,7 @@ function Header() {
     <header className="site-header">
       <nav className="nav-bar" aria-label="Navegación principal">
         <a href="#inicio" className="brand-mark" aria-label="JV.DEV, ir al inicio">
+          <span className="brand-tree" aria-hidden="true"><TreeIcon /></span>
           JV<span>.DEV</span>
         </a>
 
@@ -122,6 +245,8 @@ function Header() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
+
+      <LightString />
 
       {open && (
         <div id="mobile-nav" className="nav-mobile">
@@ -192,6 +317,9 @@ function Hero() {
               {site.availability}
             </span>
             <span className="hero-role">{hero.eyebrow}</span>
+            <span className="xmas-chip">
+              <SnowflakeIcon size={13} /> Especial de Navidad
+            </span>
           </div>
 
           <HeroTitle />
@@ -219,15 +347,20 @@ function Hero() {
 
         <div className="hero-side" aria-hidden="true">
           <div className="hero-side-inner">
-            <div className="geo-frame">
-              <div className="geo-grid" />
-              <div className="geo-circle geo-circle-1" />
-              <div className="geo-circle geo-circle-2" />
-              <div className="geo-rect geo-rect-1" />
-              <div className="geo-rect geo-rect-2" />
-              <div className="geo-cross" />
+            <div className="xmas-scene" aria-hidden="true">
+              <div className="scene-dots" />
+              <div className="scene-string" />
+              <div className="gift">
+                <span className="gift-bow" />
+              </div>
+              <div className="ornament ornament-red" />
+              <SnowflakeIcon size={54} className="scene-flake" />
+              <SnowflakeIcon size={26} className="scene-flake-sm is-one" />
+              <SnowflakeIcon size={26} className="scene-flake-sm is-two" />
+              <span className="scene-spark is-one">✦</span>
+              <span className="scene-spark is-two">✦</span>
               <span className="geo-label geo-label-1">React / Python</span>
-              <span className="geo-label geo-label-2">Crear → Lanzar</span>
+              <span className="geo-label geo-label-2">Feliz Navidad</span>
             </div>
 
             <div className="hero-side-stamp">
@@ -254,7 +387,7 @@ function Marquee() {
         {items.map((item, index) => (
           <span className="marquee-item" key={`${item}-${index}`}>
             {item}
-            <span className="marquee-star">✦</span>
+            <SnowflakeIcon size={22} className="marquee-star" />
           </span>
         ))}
       </div>
@@ -294,7 +427,7 @@ function About() {
 
   return (
     <Reveal as="section" className="section-block section-paper" >
-      <div id="sobre-mi" className="page-wrap" style={{ scrollMarginTop: "96px" }}>
+      <div id="sobre-mi" className="page-wrap" style={{ scrollMarginTop: "104px" }}>
         <SectionHeading
           kicker="Sobre mí"
           title={"Construyo software\ncon propósito."}
@@ -304,6 +437,7 @@ function About() {
 
         <div className="about-grid">
           <div className="about-photo-wrap">
+            <SantaHat />
             <div className="about-photo-frame">
               <img
                 src="/avatar.jpg"
@@ -357,13 +491,13 @@ function About() {
 
 function Projects() {
   return (
-    <section id="proyectos" className="section-block section-dark" style={{ scrollMarginTop: "76px" }}>
+    <section id="proyectos" className="section-block section-dark" style={{ scrollMarginTop: "104px" }}>
       <div className="page-wrap">
         <Reveal>
           <div className="section-head-row">
             <div>
               <p className="kicker kicker-acid">Proyectos destacados</p>
-              <h2 className="display-section" style={{ color: "#fff" }}>
+              <h2 className="display-section" style={{ color: "#fffaf0" }}>
                 Trabajo que<br />resuelve.
               </h2>
             </div>
@@ -447,7 +581,7 @@ function Projects() {
 function Technologies() {
   return (
     <Reveal as="section" className="section-block section-concrete">
-      <div id="tecnologias" className="page-wrap" style={{ scrollMarginTop: "96px" }}>
+      <div id="tecnologias" className="page-wrap" style={{ scrollMarginTop: "104px" }}>
         <SectionHeading
           kicker="Tecnologías y herramientas"
           title={"Herramientas\ncon criterio."}
@@ -520,7 +654,7 @@ function Focus() {
           <div className="section-head-row">
             <div>
               <p className="kicker kicker-acid">Enfoque profesional</p>
-              <h2 id="enfoque-title" className="display-section" style={{ color: "#fff" }}>
+              <h2 id="enfoque-title" className="display-section" style={{ color: "#fffaf0" }}>
                 Áreas donde<br />aporto valor.
               </h2>
             </div>
@@ -550,7 +684,7 @@ function Focus() {
 function Contact() {
   const mailHref = `mailto:${site.media.email}`;
   return (
-    <section id="contacto" className="section-block section-dark" style={{ scrollMarginTop: "76px", borderBottom: "none" }}>
+    <section id="contacto" className="section-block section-dark" style={{ scrollMarginTop: "104px", borderBottom: "none" }}>
       <div className="page-wrap">
         <Reveal>
           <div className="contact-layout">
@@ -580,6 +714,11 @@ function Contact() {
                     WhatsApp: {site.media.whatsappDisplay}
                   </a>
                 </div>
+              </div>
+
+              <div className="contact-sticker">
+                <SnowflakeIcon size={22} />
+                <span>Feliz Navidad<br />y próspero Año Nuevo</span>
               </div>
             </div>
 
@@ -629,15 +768,27 @@ function Contact() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-brand">JV<span>.DEV</span></div>
-        <p className="footer-meta">
-          © {new Date().getFullYear()} {site.name}.<br />
-          Diseñado y desarrollado con React.
+      <div className="footer-main">
+        <div className="footer-brand">
+          <span className="brand-tree" aria-hidden="true"><TreeIcon /></span>
+          JV<span>.DEV</span>
+        </div>
+        <p className="footer-xmas">
+          <SnowflakeIcon size={16} /> Feliz Navidad y próspero Año Nuevo
         </p>
         <a className="footer-top" href="#inicio">
           Volver arriba <ArrowUpRight size={14} aria-hidden="true" />
         </a>
+      </div>
+      <div className="footer-inner">
+        <p className="footer-meta">
+          © {new Date().getFullYear()} {site.name}.<br />
+          Diseñado y desarrollado con React.
+        </p>
+        <p className="footer-meta footer-meta-end">
+          Cobija, Pando — Bolivia<br />
+          Edición especial de Navidad
+        </p>
       </div>
     </footer>
   );
@@ -645,8 +796,9 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-ink">
+    <div className="min-h-screen bg-paper text-ink">
       <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <Snowfall />
       <Header />
       <main id="contenido">
         <Hero />

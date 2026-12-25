@@ -127,4 +127,5 @@ export const marqueeItems = [
   "APIs & datos",
   "Infraestructura",
   "Software real",
+  "Feliz Navidad",
 ];
